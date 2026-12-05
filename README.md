@@ -1,7 +1,5 @@
-# Atividade 5 (ATVV) - APIs RESTful como micro-serviços com JWT
+# Atividade 5 (ATVV)
 
-O automanager continua dono do banco e do login. Cada informação pedida pela atividade virou um **micro-serviço
-Spring Boot independente**, que valida o JWT, confere o perfil e consulta o automanager para montar a resposta.
 
 ```
                     POST /login  (JWT com os perfis)
@@ -71,12 +69,6 @@ As **credenciais** (nome de usuário e hash da senha) e os links HATEOAS interno
 | Empresa inexistente | 404 |
 | Período inválido ou ausente (vendas) | 400 |
 | automanager fora do ar | 503 |
-
-## O que mudou no automanager (2 arquivos)
-- `jwt/ServicoJwt`: `gerar(nomeUsuario, perfis)` coloca a claim `perfis` no token (o `gerar(nomeUsuario)` antigo continua existindo).
-- `filtros/Autenticador`: passa os perfis do usuário ao gerar o token no login.
-
-Todo o resto é a atividade 4, sem alteração. Os micro-serviços usam só endpoints que já existiam (`/empresa/{id}` e `/empresas`).
 
 ## Roteiro de testes (Postman: `postman/atv5.postman_collection.json`)
 Importe a coleção; os pedidos de login guardam o token na variável `token`.
